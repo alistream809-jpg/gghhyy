@@ -9,6 +9,11 @@ jobs:
         with: { distribution: temurin, java-version: '21' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.10.2' }
-      - run: gradle build --stacktrace
+      - name: Derle
+        shell: bash
+        run: gradle build 2>&1 | tee log.txt
+      - name: HATA OZETI
+        if: failure()
+        run: grep -E -A8 'error:|What went wrong' log.txt | head -80
       - uses: actions/upload-artifact@v4
         with: { name: ultra-fps-engine-jar, path: build/libs/*.jar }
