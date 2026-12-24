@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "ultrafps",
+  "version": "0.1.0",
+  "name": "Ultra FPS Engine",
+  "description": "FPS göstergesi, performans profilleri ve otomatik FPS dengeleyici.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.ultrafps.UltraFps"] },
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "1.21.1", "java": ">=21", "fabric-api": "*" },
+  "recommends": { "sodium": "*", "lithium": "*" }
+}
